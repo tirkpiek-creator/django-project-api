@@ -1,0 +1,317 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In &amp; Register — BistroPay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta-accent': '#EA580C',
+        'success': '#0B835C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'danger': '#D13C3C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'warning': '#9F6707',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info': '#3370D5',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#C2410C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFF7ED',
+        'light-on-primary-container': '#9A3412',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FAF9F7',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F7',
+        'light-surface-dim': '#F0EEEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F1',
+        'light-surface-container': '#F0EEEA',
+        'light-surface-container-high': '#E7E5E0',
+        'light-surface-container-highest': '#DCD9D2',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] grid grid-cols-1 lg:grid-cols-2" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Left Split: Appetizing Dish Photography -->
+    <section class="relative hidden lg:flex flex-col justify-between p-10 overflow-hidden bg-light-inverse-surface">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrBPSYZrPA_IdOUvPjxHDUTvBlyN8_ORGaFLnFa0_o1ZKKAQbQXw1rhvACjcfz2AC9q7H-n_Sfvf5rtpjauz8hGaOneGrYPpSB7i3Q2WTO7mYGEoX9CqD7GMX8u79FrE_pWGV_CtNvnqX28AG-mdYJbR-K4QmLc-zLRHK_4IHlQSsuM04URYUxU3Zom51vT4aOiWPlEk37I2xOhxezS_hRxTdaVHNRdGEr10MXihg-hsdNeokUh5qV_nfA" alt="Freshly prepared sourdough pizza, artisan burger, and herbs on a sunlit bistro table" class="absolute inset-0 w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-t from-light-inverse-surface/95 via-light-inverse-surface/40 to-light-inverse-surface/70"></div>
+
+      <header class="relative z-10 flex items-center gap-2.5">
+        <span class="inline-flex items-center justify-center w-10 h-10 rounded-md bg-light-primary text-light-on-primary">
+          <span class="material-symbols-outlined text-headline-md" aria-hidden="true">restaurant</span>
+        </span>
+        <span class="font-headline text-headline-md text-light-on-primary" data-design-text-token="headline-md">BistroPay</span>
+      </header>
+
+      <div class="relative z-10 max-w-md flex flex-col gap-3">
+        <h1 class="font-headline text-display-md text-light-on-primary text-balance" data-design-text-token="display-md">
+          Crafted fresh, paid in a tap.
+        </h1>
+        <p class="font-body text-body-lg text-light-inverse-on-surface/90 text-pretty" data-design-text-token="body-lg">
+          Browse seasonal dishes, track your kitchen status live, and pay effortlessly with your BistroPay digital wallet.
+        </p>
+      </div>
+    </section>
+
+    <!-- Right Split: Auth Card -->
+    <main class="min-h-[1024px] flex flex-col items-center justify-center p-6 sm:p-10 bg-light-background" data-stitch-vh="min-h-[1024px]===min-h-screen">
+      <div class="w-full max-w-md flex flex-col gap-6">
+        <!-- Mobile Brand Header -->
+        <div class="flex lg:hidden items-center justify-center gap-2.5">
+          <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+          </span>
+          <span class="font-headline text-headline-md text-light-on-surface" data-design-text-token="headline-md">BistroPay</span>
+        </div>
+
+        <article data-component-id="card-auth" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-6 sm:p-8 shadow-sm flex flex-col gap-6">
+          <header class="flex flex-col gap-1.5">
+            <h2 id="auth-heading" class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">Welcome back</h2>
+            <p id="auth-subheading" class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">
+              Sign in to order dishes and manage your wallet cards.
+            </p>
+          </header>
+
+          <!-- Mode Toggle Tabs -->
+          <div role="tablist" aria-label="Authentication mode" class="grid grid-cols-2 gap-1 p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+            <button id="tab-signin" type="button" role="tab" aria-selected="true" onclick="switchAuthMode(&#39;signin&#39;)" class="py-2 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+            </button>
+            <button id="tab-register" type="button" role="tab" aria-selected="false" onclick="switchAuthMode(&#39;register&#39;)" class="py-2 px-3 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Account</span>
+            </button>
+          </div>
+
+          <!-- Sign In Form -->
+          <form id="form-signin" onsubmit="handleSignIn(event)" class="flex flex-col gap-4" novalidate>
+            <div id="signin-error-banner" class="hidden items-start gap-2.5 p-3 rounded-md bg-danger-container border border-danger/30 text-on-danger-container" role="alert">
+              <span class="material-symbols-outlined text-title-md shrink-0" aria-hidden="true">error</span>
+              <span class="font-body text-body-sm" data-design-text-token="body-sm">Please check the highlighted fields below.</span>
+            </div>
+
+            <label data-component-id="input-signin-username" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Username</span>
+              <input id="signin-username" type="text" value="alex.rivera" placeholder="Enter your username" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="signin-username-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Username is required.</span>
+            </label>
+
+            <label data-component-id="input-signin-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</span>
+                <a href="#forgot" class="font-label text-label-sm text-light-primary hover:underline" data-design-text-token="label-sm">Forgot password?</a>
+              </div>
+              <input id="signin-password" type="password" value="••••••••••" placeholder="Enter your password" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="signin-password-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Password must be at least 6 characters.</span>
+            </label>
+
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-accent focus-visible:ring-offset-2">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Sign In</span>
+            </button>
+          </form>
+
+          <!-- Create Account Form (Hidden by default) -->
+          <form id="form-register" onsubmit="handleRegister(event)" class="hidden flex-col gap-4" novalidate>
+            <label data-component-id="input-reg-username" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Username</span>
+              <input id="reg-username" type="text" placeholder="e.g. alex.rivera" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="reg-username-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Choose a username with at least 3 characters.</span>
+            </label>
+
+            <label data-component-id="input-reg-email" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Email</span>
+              <input id="reg-email" type="email" placeholder="you@example.com" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="reg-email-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Enter a valid email address.</span>
+            </label>
+
+            <label data-component-id="input-reg-password" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Password</span>
+              <input id="reg-password" type="password" placeholder="Minimum 8 characters" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="reg-password-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Password must be at least 8 characters.</span>
+            </label>
+
+            <label data-component-id="input-reg-confirm" data-component-type="input-field" data-component-variant="password" class="flex flex-col gap-1.5">
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Confirm Password</span>
+              <input id="reg-confirm" type="password" placeholder="Re-enter your password" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <span id="reg-confirm-error" class="hidden font-body text-body-sm text-danger" data-design-text-token="body-sm">Passwords do not match.</span>
+            </label>
+
+            <button data-component-id="button-primary-register" data-component-type="button" data-component-variant="primary" type="submit" class="mt-1 w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container transition-colors duration-state-change focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terracotta-accent focus-visible:ring-offset-2">
+              <span class="font-label text-label-lg" data-design-text-token="label-lg">Create Account</span>
+            </button>
+          </form>
+        </article>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    function switchAuthMode(mode) {
+      const isSignIn = mode === 'signin';
+      const tabSignIn = document.getElementById('tab-signin');
+      const tabReg = document.getElementById('tab-register');
+      const formSignIn = document.getElementById('form-signin');
+      const formReg = document.getElementById('form-register');
+      const heading = document.getElementById('auth-heading');
+      const subheading = document.getElementById('auth-subheading');
+
+      tabSignIn.setAttribute('aria-selected', isSignIn ? 'true' : 'false');
+      tabReg.setAttribute('aria-selected', !isSignIn ? 'true' : 'false');
+
+      if (isSignIn) {
+        tabSignIn.className = 'py-2 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change';
+        tabReg.className = 'py-2 px-3 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        formSignIn.classList.remove('hidden');
+        formSignIn.classList.add('flex');
+        formReg.classList.add('hidden');
+        formReg.classList.remove('flex');
+        heading.textContent = 'Welcome back';
+        subheading.textContent = 'Sign in to order dishes and manage your wallet cards.';
+      } else {
+        tabReg.className = 'py-2 px-3 rounded-sm bg-light-surface-container-lowest text-light-on-surface shadow-sm transition-colors duration-state-change';
+        tabSignIn.className = 'py-2 px-3 rounded-sm text-light-on-surface-variant hover:text-light-on-surface transition-colors duration-state-change';
+        formReg.classList.remove('hidden');
+        formReg.classList.add('flex');
+        formSignIn.classList.add('hidden');
+        formSignIn.classList.remove('flex');
+        heading.textContent = 'Create your account';
+        subheading.textContent = 'Join BistroPay for fast ordering and digital wallet rewards.';
+      }
+    }
+
+    function handleSignIn(e) {
+      e.preventDefault();
+      const user = document.getElementById('signin-username');
+      const pass = document.getElementById('signin-password');
+      const uErr = document.getElementById('signin-username-error');
+      const pErr = document.getElementById('signin-password-error');
+      const banner = document.getElementById('signin-error-banner');
+      let valid = true;
+
+      if (!user.value.trim()) {
+        uErr.classList.remove('hidden');
+        user.classList.add('border-danger');
+        valid = false;
+      } else {
+        uErr.classList.add('hidden');
+        user.classList.remove('border-danger');
+      }
+
+      if (pass.value.length < 6) {
+        pErr.classList.remove('hidden');
+        pass.classList.add('border-danger');
+        valid = false;
+      } else {
+        pErr.classList.add('hidden');
+        pass.classList.remove('border-danger');
+      }
+
+      if (!valid) {
+        banner.classList.remove('hidden');
+        banner.classList.add('flex');
+      } else {
+        banner.classList.add('hidden');
+        banner.classList.remove('flex');
+      }
+    }
+
+    function handleRegister(e) {
+      e.preventDefault();
+      const user = document.getElementById('reg-username');
+      const email = document.getElementById('reg-email');
+      const pass = document.getElementById('reg-password');
+      const confirm = document.getElementById('reg-confirm');
+
+      document.getElementById('reg-username-error').classList.toggle('hidden', user.value.trim().length >= 3);
+      document.getElementById('reg-email-error').classList.toggle('hidden', email.value.includes('@'));
+      document.getElementById('reg-password-error').classList.toggle('hidden', pass.value.length >= 8);
+      document.getElementById('reg-confirm-error').classList.toggle('hidden', confirm.value === pass.value && confirm.value.length > 0);
+    }
+  </script>
+
+
+</body></html>

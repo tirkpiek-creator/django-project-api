@@ -1,0 +1,413 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Orders &amp; Order Payment — BistroPay</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'terracotta-accent': '#EA580C',
+        'success': '#0B835C',
+        'success-container': '#ECFDF5',
+        'on-success-container': '#065F46',
+        'danger': '#D13C3C',
+        'danger-container': '#FEF2F2',
+        'on-danger-container': '#991B1B',
+        'warning': '#9F6707',
+        'warning-container': '#FFFBEB',
+        'on-warning-container': '#92400E',
+        'info': '#3370D5',
+        'info-container': '#EFF6FF',
+        'on-info-container': '#1E40AF',
+        'light-primary': '#C2410C',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#FFF7ED',
+        'light-on-primary-container': '#9A3412',
+        'light-secondary': '#18181B',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#F4F4F5',
+        'light-on-secondary-container': '#27272A',
+        'light-error': '#DC2626',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FEF2F2',
+        'light-on-error-container': '#991B1B',
+        'light-background': '#FAF9F7',
+        'light-on-background': '#18181B',
+        'light-surface': '#FAF9F7',
+        'light-surface-dim': '#F0EEEA',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F5F4F1',
+        'light-surface-container': '#F0EEEA',
+        'light-surface-container-high': '#E7E5E0',
+        'light-surface-container-highest': '#DCD9D2',
+        'light-on-surface': '#18181B',
+        'light-on-surface-variant': '#64748B',
+        'light-outline': '#64748B',
+        'light-outline-variant': '#E5E7EB',
+        'light-inverse-surface': '#18181B',
+        'light-inverse-on-surface': '#FAF9F7',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '10px',
+        'lg': '16px',
+        'xl': '20px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'headline': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'title': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-md-mobile': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'headline-sm': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Plus+Jakarta+Sans:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }</style>
+</head>
+<body class="bg-light-background text-light-on-surface font-body antialiased">
+  <div class="min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+    <!-- Shared Top Navigation Bar -->
+    <header class="sticky top-0 z-30 bg-light-surface-container-lowest border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+        <div class="flex items-center gap-8">
+          <a href="#" class="flex items-center gap-2.5 shrink-0">
+            <span class="inline-flex items-center justify-center w-9 h-9 rounded-md bg-light-primary text-light-on-primary">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">restaurant</span>
+            </span>
+            <span class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">BistroPay</span>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-1">
+            <a href="#" class="px-3.5 py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Menu</a>
+            <a href="#" aria-current="page" class="px-3.5 py-2 rounded-md bg-light-primary-container text-light-on-primary-container font-label text-label-lg" data-design-text-token="label-lg">My Orders</a>
+            <a href="#" class="px-3.5 py-2 rounded-md text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">My Cards</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button type="button" aria-label="Open Cart with 3 items" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface hover:border-terracotta-accent transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-title-md text-terracotta-accent" aria-hidden="true">shopping_bag</span>
+            <span class="font-label text-label-lg hidden sm:inline" data-design-text-token="label-lg">Cart</span>
+            <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-light-primary text-light-on-primary tabular-nums">
+              <span class="font-label text-label-sm" data-design-text-token="label-sm">3</span>
+            </span>
+          </button>
+
+          <div class="hidden sm:flex items-center gap-2 pl-2 border-l border-light-outline-variant">
+            <div class="flex items-center gap-2 px-2.5 py-1.5 rounded-md bg-light-surface-container-low">
+              <span class="inline-flex items-center justify-center w-6 h-6 rounded-full bg-light-secondary text-light-on-secondary font-label text-label-sm" data-design-text-token="label-sm">AR</span>
+              <span class="font-label text-label-md text-light-on-surface" data-design-text-token="label-md">Alex Rivera</span>
+            </div>
+            <a href="#" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-md border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface hover:bg-light-surface-container-low font-label text-label-md transition-colors duration-state-change" data-design-text-token="label-md">
+              <span class="material-symbols-outlined text-body-lg" aria-hidden="true">admin_panel_settings</span>
+              <span>Admin</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col gap-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <h1 class="font-headline text-headline-lg text-light-on-surface" data-design-text-token="headline-lg">My Orders</h1>
+          <p class="font-body text-body-md text-light-on-surface-variant mt-1" data-design-text-token="body-md">Track live preparation status and pay for pending orders with your wallet cards.</p>
+        </div>
+      </div>
+
+      <!-- Status Filter Tabs + Search & Sort -->
+      <section class="flex flex-col gap-4">
+        <div class="flex items-center gap-2 overflow-x-auto pb-1" role="tablist" aria-label="Order status filter">
+          <button type="button" role="tab" aria-selected="true" class="shrink-0 px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-md" data-design-text-token="label-md">All</button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">New</button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Preparing</button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Ready</button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Arriving</button>
+          <button type="button" role="tab" aria-selected="false" class="shrink-0 px-4 py-2 rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface-variant hover:text-light-on-surface font-label text-label-md" data-design-text-token="label-md">Canceled</button>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-12 gap-3">
+          <div class="sm:col-span-8 relative flex items-center">
+            <span class="absolute left-3.5 text-light-on-surface-variant pointer-events-none" aria-hidden="true">
+              <span class="material-symbols-outlined text-title-md">search</span>
+            </span>
+            <input type="search" placeholder="Search by order # or dish name..." class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant pl-10 pr-3.5 py-2.5 text-body-md text-light-on-surface placeholder:text-light-on-surface-variant focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+          </div>
+          <div class="sm:col-span-4">
+            <select aria-label="Sort orders" class="w-full rounded-md bg-light-surface-container-lowest border border-light-outline-variant px-3.5 py-2.5 text-body-md text-light-on-surface focus:border-terracotta-accent focus:ring-2 focus:ring-terracotta-accent/20 focus:outline-none">
+              <option value="newest">Sort: Newest</option>
+              <option value="price">Sort: Price</option>
+              <option value="status">Sort: Status</option>
+            </select>
+          </div>
+        </div>
+      </section>
+
+      <!-- Order List Cards -->
+      <section class="flex flex-col gap-4">
+        <!-- Order #1042: New + Unpaid (Expanded + Actions) -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">Order #1042</h2>
+              <span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">new</span>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">Unpaid</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 12:34 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$40.50</span>
+              <button type="button" onclick="toggleOrderItems(&#39;order-1042-items&#39;, this)" aria-expanded="true" aria-label="Toggle ordered dishes" class="w-8 h-8 rounded-md hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_less</span>
+              </button>
+            </div>
+          </header>
+
+          <!-- Expandable Dish List -->
+          <div id="order-1042-items" class="rounded-md bg-light-surface-container-low/60 border border-light-outline-variant px-4 py-3 flex flex-col gap-2">
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">2 × Truffle Smash Burger</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$33.00</span>
+            </div>
+            <div class="flex items-center justify-between text-body-md">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Blood Orange Spritz</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$7.50</span>
+            </div>
+          </div>
+
+          <footer class="pt-1 flex flex-wrap items-center justify-end gap-3">
+            <button type="button" class="px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-danger text-danger hover:bg-danger-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              Cancel Order
+            </button>
+            <button type="button" onclick="openPayModal(&#39;#1042&#39;, &#39;$40.50&#39;)" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">credit_card</span>
+              <span>Pay with Card</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Order #1041: Preparing + Paid -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">Order #1041</h2>
+              <span class="px-2.5 py-1 rounded-full bg-warning-container text-on-warning-container font-label text-label-sm" data-design-text-token="label-sm">preparing</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Today, 11:50 AM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$37.50</span>
+              <button type="button" onclick="toggleOrderItems(&#39;order-1041-items&#39;, this)" aria-expanded="false" aria-label="Toggle ordered dishes" class="w-8 h-8 rounded-md hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </header>
+          <div id="order-1041-items" class="hidden rounded-md bg-light-surface-container-low/60 border border-light-outline-variant px-4 py-3 flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Wood-Fired Margherita</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$18.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Truffle Rigatoni</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$19.50</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Order #1040: Ready + Paid -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">Order #1040</h2>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">ready</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 7:15 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$25.00</span>
+              <button type="button" onclick="toggleOrderItems(&#39;order-1040-items&#39;, this)" aria-expanded="false" aria-label="Toggle ordered dishes" class="w-8 h-8 rounded-md hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </header>
+          <div id="order-1040-items" class="hidden rounded-md bg-light-surface-container-low/60 border border-light-outline-variant px-4 py-3 flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Harvest Grain Bowl</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$14.00</span>
+            </div>
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Basque Burnt Cheesecake</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$11.00</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Order #1039: Arriving + Paid -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">Order #1039</h2>
+              <span class="px-2.5 py-1 rounded-full bg-info-container text-on-info-container font-label text-label-sm" data-design-text-token="label-sm">arriving</span>
+              <span class="px-2.5 py-1 rounded-full bg-success-container text-on-success-container font-label text-label-sm" data-design-text-token="label-sm">Paid</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Yesterday, 1:10 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">$16.50</span>
+              <button type="button" onclick="toggleOrderItems(&#39;order-1039-items&#39;, this)" aria-expanded="false" aria-label="Toggle ordered dishes" class="w-8 h-8 rounded-md hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </header>
+          <div id="order-1039-items" class="hidden rounded-md bg-light-surface-container-low/60 border border-light-outline-variant px-4 py-3 flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Truffle Smash Burger</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$16.50</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Order #1038: Canceled + Unpaid -->
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-light-surface-container-lowest border border-light-outline-variant rounded-lg p-5 sm:p-6 shadow-sm flex flex-col gap-4">
+          <header class="flex flex-wrap items-center justify-between gap-4">
+            <div class="flex flex-wrap items-center gap-3">
+              <h2 class="font-headline text-headline-sm text-light-on-surface tabular-nums" data-design-text-token="headline-sm">Order #1038</h2>
+              <span class="px-2.5 py-1 rounded-full bg-danger-container text-on-danger-container font-label text-label-sm" data-design-text-token="label-sm">canceled</span>
+              <span class="px-2.5 py-1 rounded-full bg-light-secondary-container text-light-on-secondary-container font-label text-label-sm" data-design-text-token="label-sm">Unpaid</span>
+              <span class="font-body text-body-sm text-light-on-surface-variant tabular-nums" data-design-text-token="body-sm">Dec 8, 6:40 PM</span>
+            </div>
+            <div class="flex items-center gap-3">
+              <span class="font-headline text-headline-sm text-light-on-surface-variant tabular-nums line-through" data-design-text-token="headline-sm">$18.00</span>
+              <button type="button" onclick="toggleOrderItems(&#39;order-1038-items&#39;, this)" aria-expanded="false" aria-label="Toggle ordered dishes" class="w-8 h-8 rounded-md hover:bg-light-surface-container-low inline-flex items-center justify-center text-light-on-surface-variant">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">expand_more</span>
+              </button>
+            </div>
+          </header>
+          <div id="order-1038-items" class="hidden rounded-md bg-light-surface-container-low/60 border border-light-outline-variant px-4 py-3 flex-col gap-2">
+            <div class="flex items-center justify-between">
+              <span class="font-body text-body-md text-light-on-surface" data-design-text-token="body-md">1 × Wood-Fired Margherita</span>
+              <span class="font-body text-body-md text-light-on-surface tabular-nums" data-design-text-token="body-md">$18.00</span>
+            </div>
+          </div>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <!-- Pay for Order Modal -->
+  <dialog id="pay-order-modal" data-component-id="modal-standard" data-component-type="modal" data-component-variant="standard" class="rounded-lg bg-light-surface-container-lowest border border-light-outline-variant shadow-xl p-0 w-full max-w-md backdrop:bg-light-inverse-surface/40">
+    <header class="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-light-outline-variant">
+      <div>
+        <h2 class="font-headline text-headline-sm text-light-on-surface" data-design-text-token="headline-sm">Pay for Order <span id="pay-modal-id" class="tabular-nums">#1042</span></h2>
+        <p class="font-body text-body-sm text-light-on-surface-variant mt-1" data-design-text-token="body-sm">Choose a digital wallet card to complete payment.</p>
+      </div>
+      <button type="button" onclick="document.getElementById(&#39;pay-order-modal&#39;).close()" aria-label="Close dialog" class="w-8 h-8 rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low inline-flex items-center justify-center">
+        <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+      </button>
+    </header>
+
+    <div class="px-6 py-5 flex flex-col gap-4">
+      <div class="rounded-md bg-light-surface-container-low border border-light-outline-variant px-4 py-3 flex items-center justify-between">
+        <span class="font-body text-body-md text-light-on-surface-variant" data-design-text-token="body-md">Order Total</span>
+        <span id="pay-modal-total" class="font-headline text-headline-md text-light-on-surface tabular-nums" data-design-text-token="headline-md">$40.50</span>
+      </div>
+
+      <fieldset class="flex flex-col gap-2.5">
+        <legend class="font-label text-label-md text-light-on-surface mb-1" data-design-text-token="label-md">Select Saved Payment Card</legend>
+        <label class="flex items-center justify-between gap-3 p-3.5 rounded-md border border-terracotta-accent bg-light-primary-container/40 cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="radio" name="payment-card" value="5678" checked class="text-light-primary focus:ring-terracotta-accent">
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">XXXX XXXX XXXX 5678</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Primary Wallet Card</p>
+            </div>
+          </div>
+          <span class="font-headline text-title-md text-success tabular-nums" data-design-text-token="title-md">$125.50</span>
+        </label>
+
+        <label class="flex items-center justify-between gap-3 p-3.5 rounded-md border border-light-outline-variant bg-light-surface-container-lowest hover:border-terracotta-accent cursor-pointer">
+          <div class="flex items-center gap-3">
+            <input type="radio" name="payment-card" value="9012" class="text-light-primary focus:ring-terracotta-accent">
+            <div>
+              <p class="font-label text-label-lg text-light-on-surface tabular-nums" data-design-text-token="label-lg">XXXX XXXX XXXX 9012</p>
+              <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Secondary Card</p>
+            </div>
+          </div>
+          <span class="font-headline text-title-md text-light-on-surface tabular-nums" data-design-text-token="title-md">$48.20</span>
+        </label>
+      </fieldset>
+    </div>
+
+    <footer class="flex items-center justify-end gap-3 px-6 pb-6 pt-3">
+      <button type="button" onclick="document.getElementById(&#39;pay-order-modal&#39;).close()" class="px-4 py-2.5 rounded-md bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface font-label text-label-lg" data-design-text-token="label-lg">Cancel</button>
+      <button type="button" onclick="document.getElementById(&#39;pay-order-modal&#39;).close()" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary hover:bg-light-on-primary-container font-label text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Confirm Payment</button>
+    </footer>
+  </dialog>
+
+  <script>
+    function toggleOrderItems(id, btn) {
+      const el = document.getElementById(id);
+      const isHidden = el.classList.contains('hidden');
+      el.classList.toggle('hidden', !isHidden);
+      el.classList.toggle('flex', isHidden);
+      btn.setAttribute('aria-expanded', isHidden ? 'true' : 'false');
+      btn.querySelector('.material-symbols-outlined').textContent = isHidden ? 'expand_less' : 'expand_more';
+    }
+    function openPayModal(orderId, total) {
+      document.getElementById('pay-modal-id').textContent = orderId;
+      document.getElementById('pay-modal-total').textContent = total;
+      document.getElementById('pay-order-modal').showModal();
+    }
+  </script>
+
+
+</body></html>
